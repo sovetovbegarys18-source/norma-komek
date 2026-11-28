@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>НормаКөмек — строительные нормы РК</title>
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --bg-soft: #eae5d9;
+      --section-bg: #faf7f0;
+      --panel: #fffdf8;
+      --surface: #ffffff;
+      --ink: #1c242b;
+      --muted: #5a6570;
+      --accent: #1d4e44;
+      --accent-hover: #153c34;
+      --accent-soft: #e6efec;
+      --ochre: #b56a38;
+      --ochre-soft: #f7ece3;
+      --line: #d8d0c1;
+      --danger: #8c2323;
+      --danger-soft: #fbeeee;
+      --shadow-sm: 0 4px 14px rgba(28, 36, 43, 0.05);
+      --shadow: 0 10px 28px rgba(28, 36, 43, 0.07);
+      --shadow-hover: 0 14px 32px rgba(28, 36, 43, 0.11);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Шапка сайта */
+    .site-header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(28, 36, 43, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 0 var(--ochre);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 15px;
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #c5d9d3;
+    }
+
+    /* Основной контент */
+    .site-main {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* Двухколоночная сетка для вкладки Поиск */
+    .search-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1001px) {
+      .search-layout {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 26px;
+      }
+    }
+
+    .search-main,
+    .search-sidebar {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-card,
+    .card,
+    .sidebar-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 26px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sidebar-card {
+      padding: 22px;
+      background: var(--section-bg);
+    }
+
+    .sidebar-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--ochre-soft);
+      color: #874b23;
+      border: 1px solid #ead1bf;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+    }
+
+    .section-sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .card-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .text-link-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .text-link-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    /* Поиск и подсказки */
+    .search-wrap {
+      position: relative;
+    }
+
+    .ask-form {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .input-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 68, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 14px 24px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(29, 78, 68, 0.18);
+      transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(29, 78, 68, 0.24);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      border-color: #c2b8a5;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .suggestions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 28px rgba(28, 36, 43, 0.14);
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      z-index: 30;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .suggestions[hidden] {
+      display: none;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .suggestion-item:hover,
+    .suggestion-item.active {
+      background: var(--accent-soft);
+    }
+
+    .suggestion-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .suggestion-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+
+    .suggestion-tag.history {
+      background: var(--ochre-soft);
+      color: #874b23;
+    }
+
+    .suggestion-tag.section {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Блок «Попробуйте спросить» */
+    .examples-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .examples-label {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .example-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--section-bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 0.91rem;
+      line-height: 1.4;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(28, 36, 43, 0.03);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .example-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .example-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* Индикатор загрузки */
+    .loading-card {
+      background: var(--section-bg);
+      border: 1px solid #c5d9d3;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .loading-card[hidden] {
+      display: none;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-title {
+      margin: 0;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .loading-sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Карточка ответа */
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .answer-text {
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .sources-block {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sources-block[hidden] {
+      display: none;
+    }
+
+    .sources-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--ink);
+    }
+
+    .sources-list li + li {
+      margin-top: 4px;
+    }
+
+    .error-banner {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid #e6c2c2;
+      color: var(--danger);
+      font-size: 0.95rem;
+    }
+
+    /* Боковая панель: Последние запросы и О базе */
+    .recent-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .recent-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.38;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .recent-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .recent-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      min-width: 0;
+    }
+
+    .recent-arrow {
+      color: var(--muted);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .stat-box:hover {
+      border-color: #c2b8a5;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stats-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stats-note.error {
+      color: var(--danger);
+    }
+
+    /* Блок «Как это работает» */
+    .how-section {
+      margin-top: 28px;
+      background: var(--section-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .how-header {
+      margin-bottom: 18px;
+    }
+
+    .how-title {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .how-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .how-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(28, 36, 43, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .how-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: #c5d9d3;
+    }
+
+    .how-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .how-card-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .how-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Списки для вкладок История / Документы / Ссылки */
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .panel-header .section-sub {
+      margin-bottom: 0;
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .list-row:hover {
+      border-color: #c5d9d3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .history-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .history-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .doc-name {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .doc-meta {
+      font-size: 0.86rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .link-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .link-row:hover {
+      border-color: #c5d9d3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .link-row a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .link-row a:hover {
+      text-decoration: underline;
+    }
+
+    .link-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 18px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      text-align: center;
+      background: var(--surface);
+      font-size: 0.92rem;
+    }
+
+    /* Подвал */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 20px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .footer-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      appearance: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #c5d9d3;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .footer-link:hover {
+      background: #d7e7e2;
+      transform: translateY(-1px);
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Адаптив для планшетов и телефонов */
+    @media (max-width: 860px) {
+      .how-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .examples-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        padding: 12px 0;
+        gap: 12px;
+      }
+
+      .site-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .nav-tab {
+        padding: 8px 4px;
+        font-size: 0.82rem;
+        text-align: center;
+      }
+
+      .site-main {
+        padding: 20px 0 36px;
+      }
+
+      .hero-card,
+      .card,
+      .sidebar-card,
+      .how-section {
+        padding: 18px 16px;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+      }
+
+      .ask-form {
+        flex-direction: column;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+      .list-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .history-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">НК</div>
+        <div>
+          <h1 class="brand-title">НормаКөмек</h1>
+          <p class="brand-sub">Строительные нормы Республики Казахстан</p>
+        </div>
+      </div>
+
+      <nav class="site-nav" role="tablist" aria-label="Разделы сайта">
+        <button class="nav-tab" type="button" role="tab" id="tab-btn-search" data-tab="search" aria-selected="true" aria-controls="tab-search">Поиск</button>
+        <button class="nav-tab" type="button" role="tab" id="tab-btn-history" data-tab="history" aria-selected="false" aria-controls="tab-history">История</button>
+        <button class="nav-tab" type="button" role="tab" id="tab-btn-documents" data-tab="documents" aria-selected="false" aria-controls="tab-documents">Документы</button>
+        <button class="nav-tab" type="button" role="tab" id="tab-btn-links" data-tab="links" aria-selected="false" aria-controls="tab-links">Ссылки</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <!-- Вкладка: Поиск -->
+      <section class="tab-panel" id="tab-search" role="tabpanel" aria-labelledby="tab-btn-search">
+        <div class="search-layout">
+          <!-- Левая основная колонка -->
+          <div class="search-main">
+            <div class="hero-card">
+              <span class="hero-badge">Справочник по загруженным нормам</span>
+              <h2 class="section-title">Поиск по строительным нормам РК</h2>
+              <p class="section-sub">Задайте вопрос — ассистент ответит строго по загруженным нормативным документам и укажет источники.</p>
+
+              <div class="search-wrap" id="search-wrap">
+                <form class="ask-form" id="ask-form">
+                  <div class="input-box">
+                    <input
+                      id="question"
+                      type="text"
+                      placeholder="Например: требования к организации строительного производства..."
+                      autocomplete="off"
+                      aria-autocomplete="list"
+                      aria-controls="suggestions-list"
+                      aria-expanded="false"
+                      required
+                    />
+                    <ul class="suggestions" id="suggestions-list" role="listbox" hidden></ul>
+                  </div>
+                  <button class="btn-primary" type="submit" id="send">Спросить</button>
+                </form>
+              </div>
+
+              <div class="error-banner" id="error" role="alert" hidden></div>
+
+              <div class="examples-block">
+                <p class="examples-label">Попробуйте спросить</p>
+                <div class="examples-grid" id="examples-grid">
+                  <button type="button" class="example-btn" data-question="Какие требования предъявляются к подготовке к строительству?">Какие требования предъявляются к подготовке к строительству?</button>
+                  <button type="button" class="example-btn" data-question="Каков порядок ведения журнала производства работ?">Каков порядок ведения журнала производства работ?</button>
+                  <button type="button" class="example-btn" data-question="Как осуществляется государственный контроль и надзор за строительством?">Как осуществляется государственный контроль и надзор за строительством?</button>
+                  <button type="button" class="example-btn" data-question="Какие требования установлены по обеспечению безопасности труда?">Какие требования установлены по обеспечению безопасности труда?</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="loading-card" id="loading" role="status" aria-live="polite" hidden>
+              <div class="spinner" aria-hidden="true"></div>
+              <div>
+                <p class="loading-title">Ищу в нормах…</p>
+                <p class="loading-sub">Подбираю фрагменты документов и формирую ответ</p>
+              </div>
+            </div>
+
+            <section class="card" id="result" hidden>
+              <div class="label">Ответ</div>
+              <p class="answer-text" id="answer"></p>
+              <div class="sources-block" id="sources-block">
+                <div class="label">Источники</div>
+                <ul class="sources-list" id="sources"></ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- Правая боковая панель -->
+          <aside class="search-sidebar" aria-label="Боковая панель">
+            <section class="sidebar-card">
+              <div class="card-heading-row">
+                <h3 class="card-title">Последние запросы</h3>
+                <button type="button" class="text-link-btn" id="open-full-history">Вся история</button>
+              </div>
+              <ul class="recent-list" id="recent-queries-list"></ul>
+              <div class="empty-state" id="recent-queries-empty">Пока нет недавних запросов.</div>
+            </section>
+
+            <section class="sidebar-card">
+              <div class="card-heading-row">
+                <h3 class="card-title">О базе</h3>
+                <button type="button" class="text-link-btn" id="open-docs-tab">Документы</button>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <span class="stat-value" id="stat-documents">—</span>
+                  <span class="stat-label">Документов (PDF)</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-value" id="stat-chunks">—</span>
+                  <span class="stat-label">Фрагментов в базе</span>
+                </div>
+              </div>
+              <p class="stats-note" id="stats-note">Загружаю сведения о базе…</p>
+            </section>
+          </aside>
+        </div>
+
+        <!-- Блок «Как это работает» -->
+        <section class="how-section" aria-labelledby="how-heading">
+          <div class="how-header">
+            <h3 class="how-title" id="how-heading">Как это работает</h3>
+            <p class="how-sub">Поиск ответов проходит в три шага по загруженным нормативным документам.</p>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-step">1</span>
+              <h4 class="how-card-title">Вы задаёте вопрос</h4>
+              <p class="how-card-desc">Введите запрос в строку поиска или выберите готовый пример вопроса по темам базы.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">2</span>
+              <h4 class="how-card-title">Система находит фрагменты норм</h4>
+              <p class="how-card-desc">Поиск подбирает наиболее релевантные фрагменты текста из проиндексированных документов.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">3</span>
+              <h4 class="how-card-title">ИИ отвечает со ссылкой на документ и страницу</h4>
+              <p class="how-card-desc">Ответ формируется по найденным фрагментам с указанием названия документа и страницы.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- Вкладка: История -->
+      <section class="tab-panel" id="tab-history" role="tabpanel" aria-labelledby="tab-btn-history" hidden>
+        <div class="hero-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">История поиска</h2>
+              <p class="section-sub">Последние 10 запросов сохраняются в вашем браузере. Нажмите на запрос, чтобы подставить его в поиск.</p>
+            </div>
+            <button class="btn-secondary" type="button" id="clear-history">Очистить</button>
+          </div>
+          <ul class="item-list" id="history-list"></ul>
+          <div class="empty-state" id="history-empty" hidden>История пока пуста. Задайте первый вопрос во вкладке «Поиск».</div>
+        </div>
+      </section>
+
+      <!-- Вкладка: Документы -->
+      <section class="tab-panel" id="tab-documents" role="tabpanel" aria-labelledby="tab-btn-documents" hidden>
+        <div class="hero-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Документы в базе</h2>
+              <p class="section-sub">Список PDF-документов из папки <code>docs/</code> (только просмотр перечня и объёма страниц).</p>
+            </div>
+          </div>
+          <ul class="item-list" id="documents-list"></ul>
+          <div class="empty-state" id="documents-status">Загрузка списка документов...</div>
+        </div>
+      </section>
+
+      <!-- Вкладка: Ссылки -->
+      <section class="tab-panel" id="tab-links" role="tabpanel" aria-labelledby="tab-btn-links" hidden>
+        <div class="hero-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Официальные ссылки</h2>
+              <p class="section-sub">Официальные ресурсы Республики Казахстан по нормативным актам и строительным нормам.</p>
+            </div>
+          </div>
+          <ul class="item-list" id="links-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">НормаКөмек</span>
+        <p class="footer-desc">Справочник по строительным нормам Республики Казахстан</p>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="footer-link" id="footer-links-btn">Ссылки</button>
+        <span class="footer-note">Ответы формируются только по загруженным документам</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const HISTORY_KEY = "normakomek_search_history";
+    const MAX_HISTORY = 10;
+    const MAX_RECENT_SIDEBAR = 5;
+    const NO_DATA_PHRASE = "базе по этому вопросу данных не найдено";
+
+    // Официальные ссылки РК (раздел «Ссылки»).
+    const OFFICIAL_LINKS = [
+      {
+        title: "Информационно-правовая система нормативных правовых актов РК «Әділет»",
+        url: "https://adilet.zan.kz",
+        description: "Официальная база нормативных правовых актов Республики Казахстан.",
+      },
+    ];
+
+    // Дополнительные официальные ссылки оставьте здесь — добавьте свои объекты вида:
+    // { title: "Название ресурса", url: "https://...", description: "Краткое описание" }
+    const EXTRA_OFFICIAL_LINKS = [];
+
+    const tabButtons = Array.from(document.querySelectorAll(".nav-tab"));
+    const tabPanels = {
+      search: document.getElementById("tab-search"),
+      history: document.getElementById("tab-history"),
+      documents: document.getElementById("tab-documents"),
+      links: document.getElementById("tab-links"),
+    };
+
+    const form = document.getElementById("ask-form");
+    const searchWrap = document.getElementById("search-wrap");
+    const questionEl = document.getElementById("question");
+    const sendBtn = document.getElementById("send");
+    const loadingEl = document.getElementById("loading");
+    const resultEl = document.getElementById("result");
+    const answerEl = document.getElementById("answer");
+    const sourcesBlockEl = document.getElementById("sources-block");
+    const sourcesEl = document.getElementById("sources");
+    const errorEl = document.getElementById("error");
+
+    const exampleButtons = Array.from(document.querySelectorAll(".example-btn"));
+    const suggestionsEl = document.getElementById("suggestions-list");
+    const recentQueriesListEl = document.getElementById("recent-queries-list");
+    const recentQueriesEmptyEl = document.getElementById("recent-queries-empty");
+    const openFullHistoryBtn = document.getElementById("open-full-history");
+    const openDocsTabBtn = document.getElementById("open-docs-tab");
+    const footerLinksBtn = document.getElementById("footer-links-btn");
+
+    const statDocumentsEl = document.getElementById("stat-documents");
+    const statChunksEl = document.getElementById("stat-chunks");
+    const statsNoteEl = document.getElementById("stats-note");
+
+    const historyListEl = document.getElementById("history-list");
+    const historyEmptyEl = document.getElementById("history-empty");
+    const clearHistoryBtn = document.getElementById("clear-history");
+    const documentsListEl = document.getElementById("documents-list");
+    const documentsStatusEl = document.getElementById("documents-status");
+    const linksListEl = document.getElementById("links-list");
+
+    let documentsLoaded = false;
+    let suggestTimer = null;
+    let suggestRequestSeq = 0;
+    let currentSuggestions = [];
+    let activeSuggestionIndex = -1;
+    let isAsking = false;
+
+    function normalizeText(value) {
+      return String(value || "").trim().replace(/\s+/g, " ");
+    }
+
+    function isNoDataResponse(answer) {
+      const normalized = normalizeText(answer).toLowerCase().replace(/[.!?:;]+$/g, "");
+      return normalized.includes(NO_DATA_PHRASE);
+    }
+
+    async function readJsonSafe(response, fallbackError) {
+      const rawText = await response.text();
+      let data = null;
+
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch (_err) {
+          data = null;
+        }
+      }
+
+      if (!response.ok) {
+        const detail = data && typeof data.detail === "string" ? data.detail : "";
+        throw new Error(detail || `${fallbackError} (код ${response.status}).`);
+      }
+
+      if (!data || typeof data !== "object") {
+        throw new Error("Сервер вернул некорректный ответ. Попробуйте повторить запрос.");
+      }
+
+      return data;
+    }
+
+    function formatFetchError(err, fallback) {
+      if (err instanceof TypeError) {
+        return "Не удалось связаться с сервером. Проверьте подключение и работу сервиса.";
+      }
+      if (err && typeof err.message === "string" && !/unexpected token|json/i.test(err.message)) {
+        return err.message;
+      }
+      return fallback;
+    }
+
+    // --- Вкладки ---
+    function switchTab(tabName) {
+      tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      Object.entries(tabPanels).forEach(([name, panel]) => {
+        panel.hidden = name !== tabName;
+      });
+
+      hideSuggestions();
+
+      if (tabName === "history") {
+        renderHistory();
+      } else if (tabName === "documents" && !documentsLoaded) {
+        loadDocuments();
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    openFullHistoryBtn.addEventListener("click", () => switchTab("history"));
+    openDocsTabBtn.addEventListener("click", () => switchTab("documents"));
+    footerLinksBtn.addEventListener("click", () => {
+      switchTab("links");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // --- История поиска (localStorage + try/catch) ---
+    function readHistory() {
+      try {
+        const raw = window.localStorage.getItem(HISTORY_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .map((item) => normalizeText(item))
+          .filter(Boolean)
+          .slice(0, MAX_HISTORY);
+      } catch (_err) {
+        return [];
+      }
+    }
+
+    function writeHistory(items) {
+      try {
+        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, MAX_HISTORY)));
+      } catch (_err) {
+        // Игнорируем недоступность localStorage
+      }
+    }
+
+    function addHistoryQuery(query) {
+      const cleaned = normalizeText(query);
+      if (!cleaned) return;
+      const existing = readHistory();
+      const filtered = existing.filter((item) => item.toLowerCase() !== cleaned.toLowerCase());
+      const updated = [cleaned, ...filtered].slice(0, MAX_HISTORY);
+      writeHistory(updated);
+      renderHistory();
+    }
+
+    function clearHistory() {
+      try {
+        window.localStorage.removeItem(HISTORY_KEY);
+      } catch (_err) {
+        // Игнорируем ошибку очистки хранилища
+      }
+      renderHistory();
+    }
+
+    function renderRecentSidebar(items) {
+      const recent = items.slice(0, MAX_RECENT_SIDEBAR);
+      recentQueriesListEl.innerHTML = "";
+      recentQueriesEmptyEl.hidden = recent.length > 0;
+
+      recent.forEach((query) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "recent-btn";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "recent-text";
+        textSpan.textContent = query;
+
+        const arrowSpan = document.createElement("span");
+        arrowSpan.className = "recent-arrow";
+        arrowSpan.textContent = "↵";
+        arrowSpan.setAttribute("aria-hidden", "true");
+
+        btn.appendChild(textSpan);
+        btn.appendChild(arrowSpan);
+        btn.addEventListener("click", () => {
+          questionEl.value = query;
+          hideSuggestions();
+          questionEl.focus();
+        });
+
+        li.appendChild(btn);
+        recentQueriesListEl.appendChild(li);
+      });
+    }
+
+    function renderHistory() {
+      const items = readHistory();
+      renderRecentSidebar(items);
+
+      historyListEl.innerHTML = "";
+      historyEmptyEl.hidden = items.length > 0;
+      clearHistoryBtn.disabled = items.length === 0;
+
+      items.forEach((query) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "history-btn";
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = query;
+
+        const hintSpan = document.createElement("span");
+        hintSpan.className = "history-hint";
+        hintSpan.textContent = "Подставить";
+
+        btn.appendChild(textSpan);
+        btn.appendChild(hintSpan);
+        btn.addEventListener("click", () => {
+          questionEl.value = query;
+          switchTab("search");
+          questionEl.focus();
+        });
+
+        li.appendChild(btn);
+        historyListEl.appendChild(li);
+      });
+    }
+
+    clearHistoryBtn.addEventListener("click", clearHistory);
+
+    // --- Подсказки при вводе ---
+    function hideSuggestions() {
+      currentSuggestions = [];
+      activeSuggestionIndex = -1;
+      suggestionsEl.innerHTML = "";
+      suggestionsEl.hidden = true;
+      questionEl.setAttribute("aria-expanded", "false");
+    }
+
+    function applySuggestion(text) {
+      questionEl.value = text;
+      hideSuggestions();
+      questionEl.focus();
+    }
+
+    function renderSuggestions(items) {
+      suggestionsEl.innerHTML = "";
+      currentSuggestions = items;
+      activeSuggestionIndex = -1;
+
+      if (!items.length) {
+        hideSuggestions();
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "suggestion-item";
+        li.setAttribute("role", "option");
+        li.dataset.index = String(index);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "suggestion-text";
+        textSpan.textContent = item.text;
+
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "suggestion-tag";
+        if (item.source === "history") {
+          tagSpan.classList.add("history");
+          tagSpan.textContent = "История";
+        } else if (item.kind === "section") {
+          tagSpan.classList.add("section");
+          tagSpan.textContent = "Раздел";
+        } else {
+          tagSpan.textContent = "База";
+        }
+
+        li.appendChild(textSpan);
+        li.appendChild(tagSpan);
+
+        // mousedown срабатывает до blur и не теряет выбор
+        li.addEventListener("mousedown", (event) => {
+          event.preventDefault();
+          applySuggestion(item.text);
+        });
+
+        suggestionsEl.appendChild(li);
+      });
+
+      suggestionsEl.hidden = false;
+      questionEl.setAttribute("aria-expanded", "true");
+    }
+
+    function highlightSuggestion(nextIndex) {
+      const nodes = Array.from(suggestionsEl.querySelectorAll(".suggestion-item"));
+      if (!nodes.length) return;
+      if (nextIndex < 0) nextIndex = nodes.length - 1;
+      if (nextIndex >= nodes.length) nextIndex = 0;
+      activeSuggestionIndex = nextIndex;
+      nodes.forEach((node, idx) => {
+        node.classList.toggle("active", idx === activeSuggestionIndex);
+      });
+    }
+
+    async function fetchAndRenderSuggestions(rawQuery) {
+      const q = normalizeText(rawQuery);
+      if (q.length < 3) {
+        hideSuggestions();
+        return;
+      }
+
+      const seq = ++suggestRequestSeq;
+      const qLower = q.toLowerCase();
+
+      const historyMatches = readHistory()
+        .filter((item) => item.toLowerCase().includes(qLower))
+        .slice(0, 4)
+        .map((text) => ({ text, source: "history", kind: "history" }));
+
+      let dbMatches = [];
+      try {
+        const resp = await fetch(`/suggest?q=${encodeURIComponent(q)}&limit=8`);
+        if (resp.ok) {
+          const data = await readJsonSafe(resp, "Не удалось получить подсказки");
+          if (Array.isArray(data.suggestions)) {
+            dbMatches = data.suggestions.map((item) => ({
+              text: item.text,
+              source: "db",
+              kind: item.kind || "term",
+            }));
+          }
+        }
+      } catch (_err) {
+        // При ошибке сети оставляем подсказки из истории
+      }
+
+      if (seq !== suggestRequestSeq) return;
+      if (normalizeText(questionEl.value).length < 3) {
+        hideSuggestions();
+        return;
+      }
+
+      const combined = [];
+      const seen = new Set();
+      [...historyMatches, ...dbMatches].forEach((entry) => {
+        const key = String(entry.text || "").toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        combined.push(entry);
+      });
+
+      renderSuggestions(combined.slice(0, 10));
+    }
+
+    questionEl.addEventListener("input", () => {
+      clearTimeout(suggestTimer);
+      const q = normalizeText(questionEl.value);
+      if (q.length < 3) {
+        suggestRequestSeq += 1;
+        hideSuggestions();
+        return;
+      }
+      suggestTimer = setTimeout(() => {
+        fetchAndRenderSuggestions(q);
+      }, 160);
+    });
+
+    questionEl.addEventListener("keydown", (event) => {
+      if (suggestionsEl.hidden || !currentSuggestions.length) return;
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        highlightSuggestion(activeSuggestionIndex + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        highlightSuggestion(activeSuggestionIndex - 1);
+      } else if (event.key === "Enter" && activeSuggestionIndex >= 0) {
+        event.preventDefault();
+        applySuggestion(currentSuggestions[activeSuggestionIndex].text);
+      } else if (event.key === "Escape") {
+        hideSuggestions();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!searchWrap.contains(event.target)) {
+        hideSuggestions();
+      }
+    });
+
+    // --- Статистика базы (GET /stats) ---
+    async function loadStats() {
+      statsNoteEl.classList.remove("error");
+      statsNoteEl.textContent = "Загружаю сведения о базе…";
+
+      try {
+        const response = await fetch("/stats");
+        const data = await readJsonSafe(response, "Не удалось получить статистику базы");
+        const docsCount = Number.isFinite(data.documents_count) ? data.documents_count : 0;
+        const chunksCount = Number.isFinite(data.chunks_count) ? data.chunks_count : 0;
+        const pagesCount = Number.isFinite(data.pages_count) ? data.pages_count : 0;
+
+        statDocumentsEl.textContent = String(docsCount);
+        statChunksEl.textContent = String(chunksCount);
+        statsNoteEl.textContent = pagesCount > 0
+          ? `Проиндексировано страниц в PDF: ${pagesCount}.`
+          : "Данные получены из папки docs/ и векторной базы.";
+      } catch (err) {
+        statDocumentsEl.textContent = "—";
+        statChunksEl.textContent = "—";
+        statsNoteEl.classList.add("error");
+        statsNoteEl.textContent = formatFetchError(err, "Статистика базы временно недоступна.");
+      }
+    }
+
+    // --- Документы ---
+    async function loadDocuments() {
+      documentsStatusEl.hidden = false;
+      documentsStatusEl.textContent = "Загрузка списка документов...";
+      documentsListEl.innerHTML = "";
+
+      try {
+        const response = await fetch("/documents");
+        const data = await readJsonSafe(response, "Не удалось загрузить список документов");
+
+        const docs = Array.isArray(data.documents) ? data.documents : [];
+        documentsLoaded = true;
+
+        if (!docs.length) {
+          documentsStatusEl.textContent = "В папке docs/ пока нет PDF-документов.";
+          return;
+        }
+
+        documentsStatusEl.hidden = true;
+        docs.forEach((doc) => {
+          const li = document.createElement("li");
+          li.className = "list-row";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "doc-name";
+          nameSpan.textContent = doc.name;
+
+          const pagesSpan = document.createElement("span");
+          pagesSpan.className = "doc-meta";
+          pagesSpan.textContent = `${doc.pages} стр.`;
+
+          li.appendChild(nameSpan);
+          li.appendChild(pagesSpan);
+          documentsListEl.appendChild(li);
+        });
+      } catch (err) {
+        documentsStatusEl.textContent = formatFetchError(err, "Ошибка загрузки списка документов.");
+      }
+    }
+
+    // --- Ссылки ---
+    function renderLinks() {
+      const allLinks = [...OFFICIAL_LINKS, ...EXTRA_OFFICIAL_LINKS];
+      linksListEl.innerHTML = "";
+
+      allLinks.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "link-row";
+
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.title || item.url;
+
+        const desc = document.createElement("p");
+        desc.className = "link-desc";
+        desc.textContent = item.description ? `${item.description} (${item.url})` : item.url;
+
+        li.appendChild(link);
+        li.appendChild(desc);
+        linksListEl.appendChild(li);
+      });
+    }
+
+    // --- Отправка вопроса в чат ---
+    function setAskingState(asking) {
+      isAsking = asking;
+      sendBtn.disabled = asking;
+      sendBtn.textContent = asking ? "Ищу…" : "Спросить";
+      loadingEl.hidden = !asking;
+      exampleButtons.forEach((btn) => {
+        btn.disabled = asking;
+      });
+    }
+
+    async function submitQuestion(rawQuestion) {
+      if (isAsking) return;
+      const question = normalizeText(rawQuestion);
+      if (!question) return;
+
+      hideSuggestions();
+      errorEl.hidden = true;
+      resultEl.hidden = true;
+      setAskingState(true);
+      addHistoryQuery(question);
+
+      try {
+        const response = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+        });
+        const data = await readJsonSafe(response, "Не удалось получить ответ от сервера");
+
+        if (typeof data.answer !== "string") {
+          throw new Error("Ответ сервера не содержит текста ответа. Попробуйте повторить запрос.");
+        }
+
+        answerEl.textContent = data.answer;
+        sourcesEl.innerHTML = "";
+
+        const hasSources = Array.isArray(data.sources) && data.sources.length > 0;
+        if (isNoDataResponse(data.answer) || !hasSources) {
+          sourcesBlockEl.hidden = true;
+        } else {
+          data.sources.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = `${item.source}, стр. ${item.page}`;
+            sourcesEl.appendChild(li);
+          });
+          sourcesBlockEl.hidden = false;
+        }
+
+        resultEl.hidden = false;
+      } catch (err) {
+        errorEl.textContent = formatFetchError(
+          err,
+          "Не удалось получить ответ. Попробуйте повторить запрос позже."
+        );
+        errorEl.hidden = false;
+      } finally {
+        setAskingState(false);
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitQuestion(questionEl.value);
+    });
+
+    exampleButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.question || btn.textContent || "";
+        questionEl.value = q;
+        submitQuestion(q);
+      });
+    });
+
+    // Инициализация
+    renderHistory();
+    renderLinks();
+    loadStats();
+  </script>
+</body>
+</html>
