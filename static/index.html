@@ -1765,5 +1765,58 @@
     renderLinks();
     loadStats();
   </script>
+<!-- Виджет ИИ-ассистента (n8n). Вставьте целиком перед </body> в static/index.html -->
+<style>
+  #nk-bot-btn{position:fixed;left:20px;bottom:20px;z-index:9999;width:56px;height:56px;border-radius:50%;
+    border:0;background:#1f4d44;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  #nk-bot-btn:hover{background:#2a6358}
+  #nk-bot{position:fixed;left:20px;bottom:88px;z-index:9999;width:340px;max-width:calc(100vw - 40px);
+    height:460px;max-height:calc(100vh - 120px);display:none;flex-direction:column;background:#fff;
+    border:1px solid #d9d6cc;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);overflow:hidden;
+    font-family:inherit;color:#222}
+  #nk-bot.open{display:flex}
+  #nk-bot header{background:#1f4d44;color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  #nk-bot header button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+  #nk-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f6f4ee}
+  .nk-m{max-width:85%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+  .nk-u{align-self:flex-end;background:#1f4d44;color:#fff}
+  .nk-a{align-self:flex-start;background:#fff;border:1px solid #e2dfd4}
+  #nk-form{display:flex;gap:6px;padding:10px;border-top:1px solid #e2dfd4;background:#fff}
+  #nk-in{flex:1;padding:9px 10px;border:1px solid #cfcbbd;border-radius:8px;font-size:14px}
+  #nk-send{padding:0 14px;border:0;border-radius:8px;background:#1f4d44;color:#fff;cursor:pointer}
+  #nk-send:disabled{opacity:.5;cursor:default}
+</style>
+<button id="nk-bot-btn" aria-label="Открыть ассистента" title="Ассистент">💬</button>
+<div id="nk-bot" role="dialog" aria-label="ИИ-ассистент НормаКөмек">
+  <header><span>Ассистент НормаКөмек</span><button id="nk-close" aria-label="Закрыть">×</button></header>
+  <div id="nk-msgs"></div>
+  <form id="nk-form"><input id="nk-in" placeholder="Напишите вопрос…" autocomplete="off" maxlength="500">
+    <button id="nk-send" type="submit">→</button></form>
+</div>
+<script>
+(function(){
+  // Production URL чата n8n (работает после публикации workflow):
+  var WEBHOOK_URL = "https://bekan8npract.app.n8n.cloud/webhook/40968e31-ea1a-47e2-9578-644fa825d4da/chat";
+  var btn=document.getElementById('nk-bot-btn'), box=document.getElementById('nk-bot'),
+      msgs=document.getElementById('nk-msgs'), form=document.getElementById('nk-form'),
+      inp=document.getElementById('nk-in'), send=document.getElementById('nk-send');
+  var sessionId=(function(){try{var k='nk_sid',v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2);sessionStorage.setItem(k,v)}return v}catch(e){return 'anon'}})();
+  function add(text,cls){var d=document.createElement('div');d.className='nk-m '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+  var greeted=false;
+  btn.onclick=function(){box.classList.toggle('open');if(box.classList.contains('open')){if(!greeted){add('Здравствуйте! Я помогу разобраться с сайтом НормаКөмек: как искать по нормам и что есть в базе.','nk-a');greeted=true}inp.focus()}};
+  document.getElementById('nk-close').onclick=function(){box.classList.remove('open')};
+  form.onsubmit=function(e){
+    e.preventDefault();var q=inp.value.trim();if(!q)return;
+    add(q,'nk-u');inp.value='';send.disabled=true;var wait=add('Печатает…','nk-a');
+    var ctrl=new AbortController();var t=setTimeout(function(){ctrl.abort()},60000);
+    fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'sendMessage',sessionId:sessionId,chatInput:q}),signal:ctrl.signal})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+    .then(function(j){wait.textContent=(j&&(j.output||j.reply||j.text))||'Пустой ответ ассистента.'})
+    .catch(function(){wait.textContent='Не удалось получить ответ. Попробуйте позже.'})
+    .finally(function(){clearTimeout(t);send.disabled=false;msgs.scrollTop=msgs.scrollHeight});
+  };
+})();
+</script>
 </body>
 </html>
