@@ -784,6 +784,19 @@
       flex-shrink: 0;
     }
 
+    a.doc-name {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a.doc-name:hover {
+      text-decoration: underline;
+    }
+
+    .sources-list a {
+      color: var(--accent);
+    }
+
     .doc-name {
       font-weight: 600;
       word-break: break-word;
@@ -1644,15 +1657,18 @@
           const li = document.createElement("li");
           li.className = "list-row";
 
-          const nameSpan = document.createElement("span");
-          nameSpan.className = "doc-name";
-          nameSpan.textContent = doc.name;
+          const nameLink = document.createElement("a");
+          nameLink.className = "doc-name";
+          nameLink.href = "/files/" + encodeURIComponent(doc.name);
+          nameLink.target = "_blank";
+          nameLink.rel = "noopener";
+          nameLink.textContent = doc.name;
 
           const pagesSpan = document.createElement("span");
           pagesSpan.className = "doc-meta";
           pagesSpan.textContent = `${doc.pages} стр.`;
 
-          li.appendChild(nameSpan);
+          li.appendChild(nameLink);
           li.appendChild(pagesSpan);
           documentsListEl.appendChild(li);
         });
@@ -1729,7 +1745,12 @@
         } else {
           data.sources.forEach((item) => {
             const li = document.createElement("li");
-            li.textContent = `${item.source}, стр. ${item.page}`;
+            const a = document.createElement("a");
+            a.href = `/files/${encodeURIComponent(item.source)}#page=${item.page}`;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = `${item.source}, стр. ${item.page}`;
+            li.appendChild(a);
             sourcesEl.appendChild(li);
           });
           sourcesBlockEl.hidden = false;

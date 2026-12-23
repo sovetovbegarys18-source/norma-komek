@@ -15,6 +15,7 @@ from rag import get_collection, retrieve
 
 app = FastAPI(title="НормаКөмек")
 app.mount("/static", StaticFiles(directory=str(ROOT / "static")), name="static")
+app.mount("/files", StaticFiles(directory=str(DOCS_DIR)), name="files")
 
 NO_DATA_PHRASE = "базе по этому вопросу данных не найдено"
 WORD_RE = re.compile(
