@@ -265,6 +265,7 @@ def ask(body: AskRequest):
             continue
         seen.add(key)
         sources.append({"source": hit["source"], "page": hit["page"]})
+    sources = sources[:3]  # показываем только самые релевантные источники
 
     return {"answer": answer, "sources": sources}
 

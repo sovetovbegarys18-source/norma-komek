@@ -15,6 +15,8 @@ STOP = {
     "перед", "также", "может", "можно", "должен", "должна", "должны", "есть",
     "қандай", "үшін", "және", "болып", "немесе",
 }
+DEF_Q = re.compile(r"^\s*(что\s+такое|что\s+значит|что\s+означает|определение|понятие)\s+", re.I)
+DEF_BOOST = 6.0  # бонус фрагментам, где термин из вопроса «что такое X» определяется: «X: ...» или «X – ...»
 STEM_LEN = 5  # грубый "стемминг": первые 5 букв слова (подходит для русского и казахского)
 
 _lock = Lock()
@@ -64,6 +66,15 @@ def keyword_search(collection, question: str, n_results: int = 4) -> list[dict]:
         return []
     n_docs = len(idx["docs"])
     k1, b = 1.5, 0.75
+    def_pattern = None
+    m = DEF_Q.match(question)
+    if m:
+        term = [w.lower() for w in WORD_RE.findall(question[m.end():])]
+        if term:
+            def_pattern = re.compile(
+                r"\b" + r"\W+".join(re.escape(w[: max(4, len(w) - 2)]) + r"\w*" for w in term)
+                + r"(?::|\s[–—-]\s)"
+            )
     scored = []
     for i, tf in enumerate(idx["tf"]):
         length = sum(tf.values()) or 1
@@ -75,6 +86,8 @@ def keyword_search(collection, question: str, n_results: int = 4) -> list[dict]:
             idf = math.log(1 + (n_docs - idx["df"][s] + 0.5) / (idx["df"][s] + 0.5))
             score += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * length / idx["avg_len"]))
         if score > 0:
+            if def_pattern and def_pattern.search((idx["docs"][i] or "").lower()):
+                score += DEF_BOOST
             scored.append((score, i))
     scored.sort(reverse=True)
     hits = []
