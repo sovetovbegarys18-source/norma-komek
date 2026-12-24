@@ -102,7 +102,7 @@ def ask(body: AskRequest):
     answer = ""
     if OPENAI_API_KEY:
         try:
-            answer = _llm_answer(result["corrected"] or question, hits)
+            answer = _llm_answer(question if result["kazakh"] else result["corrected"] or question, hits)
         except Exception:
             logging.exception("Модель не ответила")
     if not answer:

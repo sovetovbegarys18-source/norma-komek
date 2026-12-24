@@ -15,6 +15,7 @@ from pathlib import Path
 from threading import Lock
 
 from config import DOCS_DIR, INDEX_CACHE, ROOT
+from kazakh import is_kazakh, translate
 
 WORD_RE = re.compile(r"[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіA-Za-z0-9]+")
 STOP = set(
@@ -376,6 +377,8 @@ class SearchIndex:
 
     def parse(self, query: str) -> tuple[list[tuple[str, str, dict]], str]:
         words = [normalize(w) for w in WORD_RE.findall(query.lower().replace("ё", "е"))]
+        if is_kazakh(words):
+            words = [r for r in (translate(w) for w in words) if r]
         # набрано в английской раскладке: «rbhgbx» -> «кирпич»
         if query and not re.search("[а-яё]", query.lower()):
             swapped = query.lower().translate(LAYOUT)
@@ -522,7 +525,8 @@ class SearchIndex:
         questions = [q for q in self.related_questions(query) if q.lower() != query.strip().lower()]
         if status == "none" and not questions:
             questions = [q for q, _ in self.questions[:4]]
-        return {"query": query, "corrected": corrected, "status": status,
+        kazakh = is_kazakh([normalize(w) for w in WORD_RE.findall(query)])
+        return {"query": query, "kazakh": kazakh, "corrected": corrected, "status": status,
                 "missing": missing, "results": found, "questions": questions[:5]}
 
     def suggest(self, query: str, limit: int = 8) -> list[dict]:
