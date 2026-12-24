@@ -1,64 +1,25 @@
-from pathlib import Path
+"""Проверяет PDF из docs/ и сохраняет кэш индекса (ускоряет запуск сайта).
 
-from pypdf import PdfReader
+Запуск необязателен: если кэш устарел, сайт сам прочитает PDF при старте.
+"""
+import gzip
+import json
 
-from config import CHUNK_OVERLAP, CHUNK_SIZE, DOCS_DIR
-from rag import get_collection
-
-
-def chunk_text(text: str) -> list[str]:
-    text = " ".join(text.split())
-    if not text:
-        return []
-    chunks = []
-    start = 0
-    while start < len(text):
-        end = start + CHUNK_SIZE
-        chunk = text[start:end].strip()
-        if chunk:
-            chunks.append(chunk)
-        if end >= len(text):
-            break
-        start = end - CHUNK_OVERLAP
-    return chunks
-
-
-def load_pdf_chunks(pdf_path: Path) -> tuple[list[str], list[dict], list[str]]:
-    reader = PdfReader(str(pdf_path))
-    documents: list[str] = []
-    metadatas: list[dict] = []
-    ids: list[str] = []
-    source = pdf_path.name
-
-    for page_index, page in enumerate(reader.pages):
-        page_no = page_index + 1
-        raw = page.extract_text() or ""
-        for i, chunk in enumerate(chunk_text(raw)):
-            chunk_id = f"{source}::p{page_no}::{i}"
-            documents.append(chunk)
-            metadatas.append({"source": source, "page": page_no})
-            ids.append(chunk_id)
-    return documents, metadatas, ids
+from config import INDEX_CACHE
+from search import extract_documents
 
 
 def ingest() -> None:
-    pdfs = sorted(DOCS_DIR.glob("*.pdf"))
-    if not pdfs:
-        print(f"В папке {DOCS_DIR} нет PDF. Положите нормативные документы и запустите снова.")
+    data = extract_documents()
+    if not data["documents"]:
+        print("В папке docs/ нет читаемых PDF.")
         return
-
-    collection = get_collection()
-    total = 0
-    for pdf_path in pdfs:
-        documents, metadatas, ids = load_pdf_chunks(pdf_path)
-        if not documents:
-            print(f"Пропуск (нет текста): {pdf_path.name}")
-            continue
-        collection.upsert(ids=ids, documents=documents, metadatas=metadatas)
-        total += len(documents)
-        print(f"{pdf_path.name}: {len(documents)} фрагментов")
-
-    print(f"Готово. Всего фрагментов в коллекции: {collection.count()} (добавлено/обновлено {total}).")
+    for doc in data["documents"]:
+        note = "" if doc["passages"] else "  <-- НЕТ ТЕКСТА (скан?), в поиск не попадёт"
+        print(f"{doc['name']}: {doc['pages']} стр., {doc['passages']} пунктов{note}")
+    with gzip.open(INDEX_CACHE, "wt", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False)
+    print(f"Готово. Кэш: {INDEX_CACHE.name} ({INDEX_CACHE.stat().st_size // 1024} КБ)")
 
 
 if __name__ == "__main__":

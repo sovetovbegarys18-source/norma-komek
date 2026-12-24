@@ -1120,6 +1120,35 @@
       #tab-search .search-main > .hero-card { padding: 22px 16px; border-left-width: 6px; }
       #tab-search .search-main > .hero-card .section-title { font-size: 1.5rem; }
     }
+    #result { scroll-margin-top: 140px; }
+    .did-you-mean { margin: 0 0 6px; font-weight: 700; color: var(--accent); }
+    .result-note { margin: 0 0 12px; color: var(--muted); }
+    .related { margin-bottom: 16px; }
+    .related-title { margin: 0 0 8px; font-weight: 700; font-family: var(--font-head); }
+    .related-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .related-btn {
+      font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; color: var(--ink);
+      background: var(--ochre-soft); border: 1px solid var(--ochre);
+    }
+    .related-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .hit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .hit {
+      background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--ochre);
+      border-radius: var(--radius-sm); padding: 18px 20px; box-shadow: var(--shadow-sm);
+    }
+    .hit:first-child { border-left-color: var(--accent); }
+    .hit-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-bottom: 8px; }
+    .hit-doc { font-family: var(--font-head); font-weight: 700; color: var(--accent); text-decoration: none; }
+    .hit-doc:hover, .hit-open:hover { text-decoration: underline; }
+    .hit-meta { font-size: 0.86rem; color: var(--muted); }
+    .hit-text { margin: 0 0 10px; line-height: 1.65; overflow-wrap: anywhere; }
+    .hit-text mark { background: #fbe2a0; color: inherit; border-radius: 3px; padding: 0 1px; }
+    .hit-actions { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+    .hit-open { font-size: 0.86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .assistant-hint { margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .related-btn:focus-visible, .hit a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation-duration: 0.01ms !important; }
     }
@@ -1155,7 +1184,7 @@
             <div class="hero-card">
               <span class="hero-badge">Справочник по загруженным нормам</span>
               <h2 class="section-title">Поиск по строительным нормам РК</h2>
-              <p class="section-sub">Задайте вопрос — ассистент ответит строго по загруженным нормативным документам и укажет источники.</p>
+              <p class="section-sub">Пишите как удобно: одно слово, вопрос или с опечаткой. Покажем пункты норм и страницу в документе.</p>
 
               <div class="search-wrap" id="search-wrap">
                 <form class="ask-form" id="ask-form">
@@ -1163,7 +1192,7 @@
                     <input
                       id="question"
                       type="text"
-                      placeholder="Например: требования к организации строительного производства..."
+                      placeholder="Например: щит на стройке, тамбур, ширина коридора"
                       autocomplete="off"
                       aria-autocomplete="list"
                       aria-controls="suggestions-list"
@@ -1172,7 +1201,7 @@
                     />
                     <ul class="suggestions" id="suggestions-list" role="listbox" hidden></ul>
                   </div>
-                  <button class="btn-primary" type="submit" id="send">Спросить</button>
+                  <button class="btn-primary" type="submit" id="send">Найти</button>
                 </form>
               </div>
 
@@ -1181,10 +1210,10 @@
               <div class="examples-block">
                 <p class="examples-label">Попробуйте спросить</p>
                 <div class="examples-grid" id="examples-grid">
-                  <button type="button" class="example-btn" data-question="Какие требования предъявляются к подготовке к строительству?">Какие требования предъявляются к подготовке к строительству?</button>
-                  <button type="button" class="example-btn" data-question="Каков порядок ведения журнала производства работ?">Каков порядок ведения журнала производства работ?</button>
-                  <button type="button" class="example-btn" data-question="Как осуществляется государственный контроль и надзор за строительством?">Как осуществляется государственный контроль и надзор за строительством?</button>
-                  <button type="button" class="example-btn" data-question="Какие требования установлены по обеспечению безопасности труда?">Какие требования установлены по обеспечению безопасности труда?</button>
+                  <button type="button" class="example-btn" data-question="Что должно быть на информационном щите при входе на стройплощадку?">Что должно быть на информационном щите при входе на стройплощадку?</button>
+                  <button type="button" class="example-btn" data-question="Что такое тамбур?">Что такое тамбур?</button>
+                  <button type="button" class="example-btn" data-question="Какая ширина коридора в жилом доме должна быть?">Какая ширина коридора в жилом доме должна быть?</button>
+                  <button type="button" class="example-btn" data-question="Какие выходы из подвала считаются эвакуационными?">Какие выходы из подвала считаются эвакуационными?</button>
                 </div>
               </div>
             </div>
@@ -1193,17 +1222,19 @@
               <div class="spinner" aria-hidden="true"></div>
               <div>
                 <p class="loading-title">Ищу в нормах…</p>
-                <p class="loading-sub">Подбираю фрагменты документов и формирую ответ</p>
+                <p class="loading-sub">Просматриваю пункты документов</p>
               </div>
             </div>
 
-            <section class="card" id="result" hidden>
-              <div class="label">Ответ</div>
-              <p class="answer-text" id="answer"></p>
-              <div class="sources-block" id="sources-block">
-                <div class="label">Источники</div>
-                <ul class="sources-list" id="sources"></ul>
+            <section id="result" hidden aria-live="polite">
+              <p class="did-you-mean" id="corrected" hidden></p>
+              <p class="result-note" id="result-note"></p>
+              <div class="related" id="related" hidden>
+                <p class="related-title" id="related-title">Можно спросить точнее</p>
+                <div class="related-list" id="related-list"></div>
               </div>
+              <ol class="hit-list" id="hits"></ol>
+              <p class="assistant-hint">Нужно объяснение простыми словами? Спросите ИИ-ассистента: кнопка 💬 слева внизу.</p>
             </section>
           </div>
 
@@ -1230,7 +1261,7 @@
                 </div>
                 <div class="stat-box">
                   <span class="stat-value" id="stat-chunks">—</span>
-                  <span class="stat-label">Фрагментов в базе</span>
+                  <span class="stat-label">Пунктов в базе</span>
                 </div>
               </div>
               <p class="stats-note" id="stats-note">Загружаю сведения о базе…</p>
@@ -1253,12 +1284,12 @@
             <article class="how-card">
               <span class="how-step">2</span>
               <h4 class="how-card-title">Система находит фрагменты норм</h4>
-              <p class="how-card-desc">Поиск подбирает наиболее релевантные фрагменты текста из проиндексированных документов.</p>
+              <p class="how-card-desc">Поиск понимает окончания, опечатки и неполные слова и находит подходящие пункты.</p>
             </article>
             <article class="how-card">
               <span class="how-step">3</span>
-              <h4 class="how-card-title">ИИ отвечает со ссылкой на документ и страницу</h4>
-              <p class="how-card-desc">Ответ формируется по найденным фрагментам с указанием названия документа и страницы.</p>
+              <h4 class="how-card-title">Вы читаете сам пункт нормы</h4>
+              <p class="how-card-desc">Под каждым результатом есть название документа и ссылка на страницу PDF.</p>
             </article>
           </div>
         </section>
@@ -1316,7 +1347,7 @@
       </div>
       <div class="footer-right">
         <button type="button" class="footer-link" id="footer-links-btn">Ссылки</button>
-        <span class="footer-note">Ответы формируются только по загруженным документам</span>
+        <span class="footer-note">Поиск идёт только по загруженным документам</span>
       </div>
     </div>
   </footer>
@@ -1325,7 +1356,6 @@
     const HISTORY_KEY = "normakomek_search_history";
     const MAX_HISTORY = 10;
     const MAX_RECENT_SIDEBAR = 5;
-    const NO_DATA_PHRASE = "базе по этому вопросу данных не найдено";
 
     // Официальные ссылки РК (раздел «Ссылки»).
     const OFFICIAL_LINKS = [
@@ -1354,9 +1384,6 @@
     const sendBtn = document.getElementById("send");
     const loadingEl = document.getElementById("loading");
     const resultEl = document.getElementById("result");
-    const answerEl = document.getElementById("answer");
-    const sourcesBlockEl = document.getElementById("sources-block");
-    const sourcesEl = document.getElementById("sources");
     const errorEl = document.getElementById("error");
 
     const exampleButtons = Array.from(document.querySelectorAll(".example-btn"));
@@ -1387,11 +1414,6 @@
 
     function normalizeText(value) {
       return String(value || "").trim().replace(/\s+/g, " ");
-    }
-
-    function isNoDataResponse(answer) {
-      const normalized = normalizeText(answer).toLowerCase().replace(/[.!?:;]+$/g, "");
-      return normalized.includes(NO_DATA_PHRASE);
     }
 
     async function readJsonSafe(response, fallbackError) {
@@ -1583,7 +1605,7 @@
     function applySuggestion(text) {
       questionEl.value = text;
       hideSuggestions();
-      questionEl.focus();
+      submitQuestion(text);
     }
 
     function renderSuggestions(items) {
@@ -1611,11 +1633,11 @@
         if (item.source === "history") {
           tagSpan.classList.add("history");
           tagSpan.textContent = "История";
-        } else if (item.kind === "section") {
+        } else if (item.kind === "question") {
           tagSpan.classList.add("section");
-          tagSpan.textContent = "Раздел";
+          tagSpan.textContent = "Вопрос";
         } else {
-          tagSpan.textContent = "База";
+          tagSpan.textContent = "Слово";
         }
 
         li.appendChild(textSpan);
@@ -1647,7 +1669,7 @@
 
     async function fetchAndRenderSuggestions(rawQuery) {
       const q = normalizeText(rawQuery);
-      if (q.length < 3) {
+      if (q.length < 2) {
         hideSuggestions();
         return;
       }
@@ -1678,7 +1700,7 @@
       }
 
       if (seq !== suggestRequestSeq) return;
-      if (normalizeText(questionEl.value).length < 3) {
+      if (normalizeText(questionEl.value).length < 2) {
         hideSuggestions();
         return;
       }
@@ -1698,7 +1720,7 @@
     questionEl.addEventListener("input", () => {
       clearTimeout(suggestTimer);
       const q = normalizeText(questionEl.value);
-      if (q.length < 3) {
+      if (q.length < 2) {
         suggestRequestSeq += 1;
         hideSuggestions();
         return;
@@ -1747,7 +1769,7 @@
         statChunksEl.textContent = String(chunksCount);
         statsNoteEl.textContent = pagesCount > 0
           ? `Проиндексировано страниц в PDF: ${pagesCount}.`
-          : "Данные получены из папки docs/ и векторной базы.";
+          : "Данные получены из папки docs/.";
       } catch (err) {
         statDocumentsEl.textContent = "—";
         statChunksEl.textContent = "—";
@@ -1784,7 +1806,7 @@
           nameLink.href = "/files/" + encodeURIComponent(doc.name);
           nameLink.target = "_blank";
           nameLink.rel = "noopener";
-          nameLink.textContent = doc.name;
+          nameLink.textContent = doc.title || doc.name;
 
           const pagesSpan = document.createElement("span");
           pagesSpan.className = "doc-meta";
@@ -1824,22 +1846,117 @@
       });
     }
 
-    // --- Отправка вопроса в чат ---
+    // --- Поиск ---
     function setAskingState(asking) {
       isAsking = asking;
       sendBtn.disabled = asking;
-      sendBtn.textContent = asking ? "Ищу…" : "Спросить";
+      sendBtn.textContent = asking ? "Ищу…" : "Найти";
       loadingEl.hidden = !asking;
       exampleButtons.forEach((btn) => {
         btn.disabled = asking;
       });
     }
 
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    // Подсветка найденных слов без innerHTML
+    function highlighted(text, words) {
+      const wanted = new Set(words);
+      const fragment = document.createDocumentFragment();
+      text.split(/([\p{L}\p{N}]+)/u).forEach((part) => {
+        const key = part.toLowerCase().replace(/ё/g, "е");
+        fragment.appendChild(wanted.has(key) ? el("mark", "", part) : document.createTextNode(part));
+      });
+      return fragment;
+    }
+
+    function renderHit(hit) {
+      const li = el("li", "hit");
+      const meta = `${hit.clause ? "Пункт " + hit.clause + ", " : ""}стр. ${hit.page}`;
+      const link = el("a", "hit-doc", hit.title);
+      link.href = `/files/${encodeURIComponent(hit.source)}#page=${hit.page}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+
+      const head = el("div", "hit-head");
+      head.append(link, el("span", "hit-meta", meta));
+
+      const body = el("p", "hit-text");
+      body.appendChild(highlighted(hit.snippet, hit.highlight));
+
+      const actions = el("div", "hit-actions");
+      const open = el("a", "hit-open", "Открыть страницу в PDF");
+      open.href = link.href;
+      open.target = "_blank";
+      open.rel = "noopener";
+      actions.appendChild(open);
+
+      if (hit.snippet !== hit.text) {
+        const more = el("button", "text-link-btn", "Показать пункт полностью");
+        more.type = "button";
+        let full = false;
+        more.addEventListener("click", () => {
+          full = !full;
+          body.textContent = "";
+          body.appendChild(highlighted(full ? hit.text : hit.snippet, hit.highlight));
+          more.textContent = full ? "Свернуть" : "Показать пункт полностью";
+        });
+        actions.appendChild(more);
+      }
+
+      li.append(head, body, actions);
+      return li;
+    }
+
+    function renderResults(data) {
+      const correctedEl = document.getElementById("corrected");
+      const noteEl = document.getElementById("result-note");
+      const relatedEl = document.getElementById("related");
+      const relatedList = document.getElementById("related-list");
+      const hitsEl = document.getElementById("hits");
+
+      correctedEl.hidden = !data.corrected;
+      correctedEl.textContent = data.corrected ? `Ищем по запросу: «${data.corrected}»` : "";
+
+      if (data.status === "none") {
+        noteEl.textContent = "В загруженных документах ничего не нашлось. Попробуйте другое слово или один из вопросов ниже.";
+      } else if (data.status === "partial") {
+        const missing = data.missing.length ? ` Не найдены слова: ${data.missing.join(", ")}.` : "";
+        noteEl.textContent = `Точного совпадения нет, показываем похожие пункты.${missing}`;
+      } else {
+        noteEl.textContent = "Подходящие пункты норм:";
+      }
+
+      relatedList.textContent = "";
+      data.questions.forEach((text) => {
+        const chip = el("button", "related-btn", text);
+        chip.type = "button";
+        chip.addEventListener("click", () => {
+          questionEl.value = text;
+          submitQuestion(text);
+        });
+        relatedList.appendChild(chip);
+      });
+      document.getElementById("related-title").textContent =
+        data.status === "none" ? "Что можно спросить" : "Можно спросить точнее";
+      relatedEl.hidden = data.questions.length === 0;
+
+      hitsEl.textContent = "";
+      data.results.forEach((hit) => hitsEl.appendChild(renderHit(hit)));
+    }
+
     async function submitQuestion(rawQuestion) {
       if (isAsking) return;
-      const question = normalizeText(rawQuestion);
+      const question = normalizeText(rawQuestion).slice(0, 300);
       if (!question) return;
 
+      clearTimeout(suggestTimer);
+      suggestRequestSeq += 1;
       hideSuggestions();
       errorEl.hidden = true;
       resultEl.hidden = true;
@@ -1847,43 +1964,13 @@
       addHistoryQuery(question);
 
       try {
-        const response = await fetch("/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question }),
-        });
-        const data = await readJsonSafe(response, "Не удалось получить ответ от сервера");
-
-        if (typeof data.answer !== "string") {
-          throw new Error("Ответ сервера не содержит текста ответа. Попробуйте повторить запрос.");
-        }
-
-        answerEl.textContent = data.answer;
-        sourcesEl.innerHTML = "";
-
-        const hasSources = Array.isArray(data.sources) && data.sources.length > 0;
-        if (isNoDataResponse(data.answer) || !hasSources) {
-          sourcesBlockEl.hidden = true;
-        } else {
-          data.sources.forEach((item) => {
-            const li = document.createElement("li");
-            const a = document.createElement("a");
-            a.href = `/files/${encodeURIComponent(item.source)}#page=${item.page}`;
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.textContent = `${item.source}, стр. ${item.page}`;
-            li.appendChild(a);
-            sourcesEl.appendChild(li);
-          });
-          sourcesBlockEl.hidden = false;
-        }
-
+        const response = await fetch(`/search?q=${encodeURIComponent(question)}`);
+        const data = await readJsonSafe(response, "Не удалось выполнить поиск");
+        renderResults(data);
         resultEl.hidden = false;
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
-        errorEl.textContent = formatFetchError(
-          err,
-          "Не удалось получить ответ. Попробуйте повторить запрос позже."
-        );
+        errorEl.textContent = formatFetchError(err, "Поиск не ответил. Попробуйте повторить через минуту.");
         errorEl.hidden = false;
       } finally {
         setAskingState(false);

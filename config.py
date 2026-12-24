@@ -7,12 +7,8 @@ load_dotenv()
 
 ROOT = Path(__file__).resolve().parent
 DOCS_DIR = ROOT / "docs"
-CHROMA_DIR = str(ROOT / "chroma_db")
-COLLECTION_NAME = "normakomek"
-
-CHUNK_SIZE = 900
-CHUNK_OVERLAP = 150
-TOP_K = 4
+INDEX_CACHE = ROOT / "index_cache.json.gz"  # необязательный кэш, ускоряет запуск
+TOP_K = 5
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL") or None
